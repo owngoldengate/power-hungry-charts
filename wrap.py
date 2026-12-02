@@ -22,7 +22,7 @@ html='''<!DOCTYPE html>
   #vg-tooltip-element{font-family:'Trebuchet MS',Helvetica,Arial,sans-serif;font-size:12px}
 </style></head>
 <body><div id="wrap"><div id="vis"></div>
-<p class="note">Electricity: Jegham et al., &ldquo;How Hungry is AI? Benchmarking Energy, Water, and Carbon Footprint of LLM Inference,&rdquo; arXiv 2505.09598 v6 (Nov 2025), Table 4. Water and CO&#8322; were calculated by our group from those figures. The cloud for each model is the paper&rsquo;s assumption, not confirmed by the companies. Prompt sizes in tokens (about &frac34; of a word each): Short 100 in / 300 out, Medium 1,000 / 1,000, Long 10,000 / 1,500. Some models were not tested with Long prompts.</p></div>
+</div>
 <script>
 const spec = SPEC;
 vegaEmbed('#vis', spec, {actions:false, renderer:'svg'}).catch(console.error);
