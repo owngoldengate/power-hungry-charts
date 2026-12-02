@@ -4,8 +4,8 @@ df['size']=df.prompt_size.str.split().str[0].str.title()
 df['host']=df.data_center_host.replace({'Microsoft Azure':'Microsoft Azure','AWS':'Amazon (AWS)','DeepSeek':'DeepSeek (China)'})
 df['rank']=df.groupby('size').energy_wh.rank(ascending=False,method='first')
 df['offsite_pct']=(df.water_offsite_ml/df.water_total_ml*100).round(0)
-INK='#0b0b0b'; SEC='#52514e'; MUT='#898781'; GRID='#e6e5e0'
-hosts=['Microsoft Azure','Amazon (AWS)','DeepSeek (China)']; cols=['#2a78d6','#eb6834','#1baf7a']
+INK='#1a1a1a'; SEC='#4a4a4a'; MUT='#7a7a7a'; GRID='#e6e6e6'
+hosts=['Microsoft Azure','Amazon (AWS)','DeepSeek (China)']; cols=['#1a1a1a','#F29A3B','#C1242A']
 size=alt.param(name='size',value='Medium',bind=alt.binding_radio(options=['Short','Medium','Long'],
       labels=['Short (a quick question)','Medium (about a page)','Long (pasting in a long document)'],name='Prompt length: '))
 host_sel=alt.selection_point(fields=['host'],bind='legend',name='host')
@@ -36,8 +36,8 @@ ch=alt.hconcat(energy,water,spacing=24).add_params(size).properties(
    subtitle=["Click a bar to follow one model across both charts (shift-click to add more, double-click to reset).",
              "Hover any bar to see its CO₂ and how much of its water is used at power plants rather than at the data center."],
    anchor='start',fontSize=17,color=INK,subtitleColor=SEC,subtitleFontSize=12,subtitlePadding=6,offset=14)
-).configure_view(stroke=None).configure(font='Inter, Helvetica, Arial, sans-serif',background='#fcfcfb',padding={'left':12,'top':12,'right':12,'bottom':12}
-).configure_axis(labelFont='Inter, Helvetica, Arial, sans-serif',titleFont='Inter, Helvetica, Arial, sans-serif')
+).configure_view(stroke=None).configure(font="'Trebuchet MS', Helvetica, Arial, sans-serif",background='#ffffff',padding={'left':12,'top':12,'right':12,'bottom':12}
+).configure_axis(labelFont="'Trebuchet MS', Helvetica, Arial, sans-serif",titleFont="'Trebuchet MS', Helvetica, Arial, sans-serif")
 ch.save(sys.argv[2],embed_options={'actions':False,'renderer':'svg'})
 ch.save(sys.argv[2].replace('.html','.json'))
 ch.save(sys.argv[2].replace('.html','.png'),scale_factor=2)
